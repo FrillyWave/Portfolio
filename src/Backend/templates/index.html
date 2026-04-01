@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Joan Gourdon</h1>
+        <p>Développeur en formation, orienté backend et intelligence artificielle</p>
+    </header>
+
+    <section>
+        <h2>À propos</h2>
+        <p>
+            Je suis étudiant en informatique, actuellement en formation en Bachelor, à Epitech.
+            Je m'intéresse au développement backend et à l'intelligence artificielle.
+            Je souhaite créer des systèmes performants et évoluer constamment.
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>Projets</h2>
+        {% for project in projects %}
+        <div class="project" data-index="{{ loop.index0 }}">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.desc }}</p>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="close">&times;</span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+            <p id="modal-stack"></p>
+        </div>
+    </div>
+
+    <!-- injecte projets côté JS -->
+    <script>
+        const projects = {{ projects|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
